@@ -1,5 +1,5 @@
 process call_peaks {
-  label 'low_cpu_low_mem'
+  label 'process_low'
   container = params.containers.macs2
 
   tag "Sample - $sampleId"   
