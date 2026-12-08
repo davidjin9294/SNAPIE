@@ -1,6 +1,6 @@
 process fragle_ct_estimation {
 
-    label 'high_cpu_high_plus_mem'
+    label 'high_cpu_high_mem'
     container = params.containers.fragle
 
     tag "All Samples"

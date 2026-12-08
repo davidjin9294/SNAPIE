@@ -1,5 +1,5 @@
 process igv_reports {
-    label 'high_cpu_high_plus_mem'
+    label 'high_cpu_high_mem'
     container = params.containers.igv_reports
     tag "All Samples"
 
@@ -49,7 +49,7 @@ process igv_filter_bedgraph {
 }
 
 process igv_sample_reports {
-    label 'high_cpu_high_plus_mem'
+    label 'high_cpu_high_mem'
     container = params.containers.igv_reports
     tag "Sample - $sampleId"
 
@@ -74,7 +74,7 @@ process igv_sample_reports {
 }
 
 process igv_consolidate_report {
-    label 'low_cpu_low_plus_mem'
+    label 'process_low'
     container = params.containers.ubuntu
     tag "All Samples"
 
