@@ -25,6 +25,29 @@ process igv_reports {
     """
 }
 
+process igv_filter_bedgraph {
+    label 'low_cpu_low_mem'
+    container = params.containers.bedtools
+    tag "Sample - $sampleId"
+
+    input:
+    tuple val(sampleId), val(enrichment_mark), val(control), val(read_method), path(bedgraph), val(versions)
+    each path (house_keeping_genes)
+    each path (chrom_sizes)
+
+    output:
+    tuple val(sampleId), val(enrichment_mark), val(control), val(read_method), path("filtered/*.bedgraph"), val(versions)
+
+    script:
+    """
+    # create_report 1.12.0 defaults to 1000 total flanking bases (500 per side).
+    bedtools slop -i "$house_keeping_genes" -g "$chrom_sizes" -b 500 > report_windows.bed
+    mkdir -p filtered
+    # Keep complete records once, preserving coverage and the original track basename.
+    bedtools intersect -a "$bedgraph" -b report_windows.bed -u > "filtered/${bedgraph.name}"
+    """
+}
+
 process igv_sample_reports {
     label 'high_cpu_high_plus_mem'
     container = params.containers.igv_reports

@@ -7,6 +7,7 @@ include {bam_to_bedgraph} from '../../modules/local/bam_to_bedgraph'
 include {bedgraph_to_bigwig} from '../../modules/local/bedgraph_to_bigwig'
 include {igv_reports} from '../../modules/local/igv_reports'
 include {igv_sample_reports} from '../../modules/local/igv_reports'
+include {igv_filter_bedgraph} from '../../modules/local/igv_reports'
 include {igv_consolidate_report} from '../../modules/local/igv_reports'
 include {igv_session} from '../../modules/local/igv_reports'
 include {enrichment} from '../../modules/local/enrichment'
@@ -74,7 +75,8 @@ workflow BAM_SIGNAL_PROCESSING {
     chBigWig = bedgraph_to_bigwig(chBedGraphFiles,chChromSizes)
 
     //Pileups ****************************************************************
-    chIGVReportsHtml = igv_sample_reports(chBedGraphFiles,chPileUpBED,chGenome,chGenomeIndex).collect()
+    chIGVBedGraphFiles = igv_filter_bedgraph(chBedGraphFiles,chPileUpBED,chChromSizes)
+    chIGVReportsHtml = igv_sample_reports(chIGVBedGraphFiles,chPileUpBED,chGenome,chGenomeIndex).collect()
     chIGVReportMerged = igv_consolidate_report(chIGVReportsHtml,chMultiQCHousekeepingHeader)
 
     chBigWigAllFiles = chBigWig.collect()
