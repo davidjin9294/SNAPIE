@@ -69,7 +69,18 @@ def plot_pvalue_heatmap_sorted_dend(df_original, output_path="heatmap.jpg", logp
     col_dist = pdist(df_original.T, metric='correlation')
 
     if not np.isfinite(row_dist).all() or not np.isfinite(col_dist).all():
-        print("Error: Distance calculation failed, cannot perform clustering")
+        print("Undefined correlation distances; creating placeholder image")
+        fig, ax = plt.subplots(figsize=(8, 3))
+        ax.axis("off")
+        ax.text(
+            0.5, 0.5,
+            "SNP fingerprint clustering unavailable\n"
+            "Correlation distances are undefined",
+            ha="center", va="center",
+            transform=ax.transAxes
+        )
+        fig.savefig(output_path, dpi=150, bbox_inches="tight")
+        plt.close(fig)
         return
 
     row_linkage = linkage(row_dist, method='average')
