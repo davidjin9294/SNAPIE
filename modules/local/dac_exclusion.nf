@@ -1,22 +1,21 @@
 process dac_exclusion {
   label 'low_cpu_low_mem'
 
-  container = params.containers.bedtools
+  container params.containers.bedtools
   
-  tag "Sample - $sampleId"  
-  publishDir "${workflow.projectDir}/${params.outputFolder}/align/${sampleId}", mode : 'copy'
+  tag { "Sample - $sampleId" }
+  publishDir { "${workflow.projectDir}/${params.outputFolder}/align/${sampleId}" }, mode : 'copy'
 
   input:
-  tuple val(sampleId),val(enrichment_mark),val(control),val(read_method),path(dedupBam),val(_),val(_)
+  tuple val(sampleId),val(enrichment_mark),val(control),val(read_method),path(dedupBam),val(_unused1),val(_unused2)
   each path (sampleDAC)
-
-  exec:
-  strBam = sampleId + '.dac_filtered.dedup.unique.sorted.bam'
 
   output:
   tuple val(sampleId),val(enrichment_mark),val(control),val(read_method),path(strBam),path ("dac_exclusion_mqc_versions.yml")
 
   script:
+  strBam = sampleId + '.dac_filtered.dedup.unique.sorted.bam'
+
   """
   bedtools intersect -v -abam $dedupBam -b $sampleDAC > ${sampleId}.tmp
   mv ${sampleId}.tmp $strBam

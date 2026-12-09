@@ -49,11 +49,11 @@ process chromatin_count_normalization_single {
   label 'med_cpu_med_mem'
   container params.containers.chromatin_count_normalization
 
-  tag "Sample - ${sampleId}"
-  publishDir "${workflow.projectDir}/${params.outputFolder}/chromatin_count_normalization/${sampleId}", mode: 'copy'
+  tag { "Sample - ${sampleId}" }
+  publishDir { "${workflow.projectDir}/${params.outputFolder}/chromatin_count_normalization/${sampleId}" }, mode: 'copy'
 
   input:
-  tuple val(sampleId), val(_), val(_), val(_), path(bedFile), val(_), path(referenceSitesFile), val(useReferenceSites)
+  tuple val(sampleId), val(_unused1), val(_unused2), val(_unused3), path(bedFile), val(_unused4), path(referenceSitesFile), val(useReferenceSites)
   each path (targetSitesFile)
 
   output:

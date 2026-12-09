@@ -2,18 +2,21 @@ process createMotifGCfile {
   label 'process_medium'
 
   //Docker Image
-  container = params.containers.bedtools
+  container params.containers.bedtools
 
-  tag "Sample - $sampleId"  
+  tag { "Sample - $sampleId" }
 
-  publishDir "${workflow.projectDir}/${params.outputFolder}/motifs/${sampleId}", mode : 'copy'
+  publishDir { "${workflow.projectDir}/${params.outputFolder}/motifs/${sampleId}" }, mode : 'copy'
   
   input:
-  tuple val(sampleId),val(enrichment_mark),val(control),val(read_method),path(sampleBam),val (_)
+  tuple val(sampleId),val(enrichment_mark),val(control),val(read_method),path(sampleBam),val(_unused1)
   each path (genomeFile)
   each path (genomeIndexFiles)
 
-  exec:
+  output:
+  tuple val(sampleId),val(enrichment_mark),val(control),val(read_method),val(sampleBam),path ('*bp_motif.bed'),path ("createMotifGCfile_mqc_versions.yml")
+
+  script:
   String strBed = sampleId + '_frags_gc.bed.bed'
   String strBedPE = sampleId + '.bedpe'
   String strBedFilterPE = sampleId + '_filtered.bedpe'
@@ -23,10 +26,6 @@ process createMotifGCfile {
   String strBPr2FA = sampleId + '_' + params.nmer + 'NMER_bp_r2.fa.bed'
   String strBPmotif = sampleId + '_' + params.nmer + 'NMER_bp_motif.bed'
   
-  output:
-  tuple val(sampleId),val(enrichment_mark),val(control),val(read_method),val(sampleBam),path ('*bp_motif.bed'),path ("createMotifGCfile_mqc_versions.yml")
-
-  script:
   def motifCommand = ""
   if (read_method == "PE") {
     motifCommand = """

@@ -1,13 +1,13 @@
 process bam_to_bedgraph {
   label 'med_cpu_med_mem'
-  container = params.containers.bedtools
+  container params.containers.bedtools
 
-  tag "Sample - $sampleId"  
+  tag { "Sample - $sampleId" }
 
   //publishDir "${workflow.projectDir}/${params.outputFolder}/peaks/${sampleId}", mode : 'copy'
 
   input:
-  tuple val(sampleId), val(enrichment_mark), val(control), val(read_method), path(sortedBam), path(sampleBamIndex), val(_)
+  tuple val(sampleId), val(enrichment_mark), val(control), val(read_method), path(sortedBam), path(sampleBamIndex), val(_unused1)
 
   output:
   tuple val(sampleId), val(enrichment_mark), val(control), val(read_method), path('*.bedgraph'), path("bam_to_bedgraph_mqc_versions.yml")

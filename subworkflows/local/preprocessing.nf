@@ -97,11 +97,12 @@ workflow PREPROCESSING {
             }
         }
     
-    emit: sample_info = chSampleInfo
-    emit: genomes_info = chGenomesInfo
-    emit: fastqc_files = chFastaQC
-    emit: ref_dir = refDir
-    emit: files_report_initialization = chFilesReportInitialization
-    emit: init_report = chInitReport
+    emit:
+        sample_info = chSampleInfo
+        genomes_info = chGenomesInfo
+        fastqc_files = chFastaQC
+        ref_dir = refDir
+        files_report_initialization = chFilesReportInitialization
+        init_report = chInitReport
 
 }

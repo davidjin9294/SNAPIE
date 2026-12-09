@@ -1,14 +1,14 @@
 process downloadSNPRef {
 
     label 'low_cpu_low_mem'
-    tag "Downloading SNPs - ${genome}"
+    tag { "Downloading SNPs - ${genome}" }
 
     publishDir "${workflow.projectDir}/${params.outputFolder}/reports/multiqc/", mode: 'copy'
 
-    container = params.containers.wget
+    container params.containers.wget
 
     input:
-    tuple val(genome), val(_), val(_), val(_), val(snp), val(_)
+    tuple val(genome), val(_unused1), val(_unused2), val(_unused3), val(snp), val(_unused4)
 
     output:
     file "snps_${genome}.vcf"
@@ -45,14 +45,14 @@ process downloadSNPRef {
 process downloadTSSPromoterPeaks {
 
     label 'low_cpu_low_mem'
-    tag "Downloading TSS Promoter Peaks - ${genome}"
+    tag { "Downloading TSS Promoter Peaks - ${genome}" }
 
     publishDir "${workflow.projectDir}/${params.outputFolder}/reports/multiqc/", mode: 'copy'
 
-    container = params.containers.wget
+    container params.containers.wget
 
     input:
-    tuple val(genome), val(_), val(_), val(_), val(_), val(tssPromoterPeaks)
+    tuple val(genome), val(_unused5), val(_unused6), val(_unused7), val(_unused8), val(tssPromoterPeaks)
 
     output:
     file "tss_promoter_peaks_${genome}.bed"
@@ -89,9 +89,9 @@ process downloadTSSPromoterPeaks {
 process downloadDACFile {
 
     label 'low_cpu_low_mem'
-    tag "Dowloading DAC File - ${genome}"
+    tag { "Dowloading DAC File - ${genome}" }
 
-    container = params.containers.wget
+    container params.containers.wget
 
     input:
     tuple val(genome), val(faGZFile), val(geneAnnotation), val(dacList), val(snp), val(tssPromoterPeaks)
@@ -153,9 +153,9 @@ process downloadDACFile {
 process downloadGeneAnotation {
 
     label 'low_cpu_low_mem'
-    tag "Dowloading Gene Anotation File - $genome" 
+    tag { "Dowloading Gene Anotation File - $genome" }
 
-    container = params.containers.wget
+    container params.containers.wget
     
     input:
     tuple val(genome), val(faGZFile), val(geneAnnotation), val(dacList), val(snp), val(tssPromoterPeaks)
@@ -183,14 +183,11 @@ process downloadGeneAnotation {
 process downloadGenome {
 
     label 'low_cpu_low_mem'
-    tag "Dowloading - $genome" 
+    tag { "Dowloading - $genome" }
     //publishDir "$genomeOut", mode : 'copy'
 
-    container = params.containers.wget
+    container params.containers.wget
     
-    exec:
-    genomeOut = refDir
-
     input:
     tuple val(genome), val(faGZFile), val(geneAnnotation), val(dacList), val(snp), val(tssPromoterPeaks)
     path refDir
@@ -199,6 +196,8 @@ process downloadGenome {
     file "${genome}.fa"
 
     script:
+    genomeOut = refDir
+
     def genomeFile = "${genome}.fa"
     def genomeFilegz = "${genome}.fa.gz"
     

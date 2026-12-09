@@ -1,7 +1,7 @@
 process prepare_psas_reference {
   label 'process_low'
 
-  container = params.containers.psas
+  container params.containers.psas
 
   tag 'Preparing PSAS reference'
 

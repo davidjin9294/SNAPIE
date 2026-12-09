@@ -1,24 +1,23 @@
 process sort_bam {
   label 'low_cpu_high_mem'
 
-  container = params.containers.samtools
+  container params.containers.samtools
 
-  tag "Sample - $sampleId" 
+  tag { "Sample - $sampleId" }
   
   //publishDir "${workflow.projectDir}/${params.outputFolder}/align/${sampleId}", mode : 'copy'
   
   input:
-  tuple val(sampleId),val(enrichment_mark),val(control),val(read_method),path(sampleBam),val(_)
+  tuple val(sampleId),val(enrichment_mark),val(control),val(read_method),path(sampleBam),val(_unused1)
   
   output:
   tuple val(sampleId),val(enrichment_mark),val(control),val(read_method),path('*.bam'),path ("samtools_sort_mqc_versions.yml")
 
-  exec:
+  script:
   String strBam = sampleId + '.sorted.bam'
 
   //samtools sort -@ $task.cpus $sampleBam -o $strBam
 
-  script:
   """
   samtools sort -@ $task.cpus $sampleBam -o $strBam
 
@@ -32,21 +31,20 @@ process sort_bam {
 process sort_readname_bam {
   label 'low_cpu_high_mem'
 
-  container = params.containers.samtools
+  container params.containers.samtools
 
-  tag "Sample - $sampleId" 
+  tag { "Sample - $sampleId" }
   
   input:
-  tuple val(sampleId),val(enrichment_mark),val(control),val(read_method),path(sampleBam),val (_)
+  tuple val(sampleId),val(enrichment_mark),val(control),val(read_method),path(sampleBam),val(_unused2)
   
   output:
   tuple val(sampleId),val(enrichment_mark),val(control),val(read_method),path('*.bam'),path ("samtools_sort_mqc_versions.yml")
 
-  exec:
+  script:
   String strBam = sampleId + '.n_sorted.bam'
 
 
-  script:
   def motifCommand = ""
   if (read_method == "PE") {
     sortCommand = "samtools sort -@ $task.cpus -n $sampleBam -o $strBam"

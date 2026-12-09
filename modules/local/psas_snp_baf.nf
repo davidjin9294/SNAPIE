@@ -1,9 +1,9 @@
 process psas_snp_baf {
   label 'low_cpu_low_mem'
 
-  container = params.containers.psas
+  container params.containers.psas
 
-  tag "Sample - ${sampleId}"
+  tag { "Sample - ${sampleId}" }
 
   input:
   tuple val(sampleId), path(vcf), path(vcfIndex)

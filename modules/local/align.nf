@@ -1,23 +1,22 @@
 process align {
   label 'high_cpu_high_mem'
 
-  container = params.containers.bwa_and_samtools
+  container params.containers.bwa_and_samtools
 
-  tag "Sample - $sampleId"
+  tag { "Sample - $sampleId" }
   //publishDir "${workflow.projectDir}/${params.outputFolder}/align/${sampleId}", mode : 'copy'
   
   input:
-  tuple val(sampleId), val(enrichment_mark), val(control), val(read_method), path(trimmedFiles), val(_), val(_)
+  tuple val(sampleId), val(enrichment_mark), val(control), val(read_method), path(trimmedFiles), val(_unused1), val(_unused2)
   each path (genomeFile)
   each path (genomeIndexFiles)
 
   output:
   tuple val(sampleId),val(enrichment_mark),val(control),val(read_method),path('*.bam'),path ("align_mqc_versions.yml")
 
-  exec:
+  script:
   String strBam = sampleId + '.bam'
 
-  script:
   """
   bwa mem $genomeFile $trimmedFiles -t $task.cpus $params.bwa_params | \
    samtools view --threads $task.cpus -Sb -u > $strBam

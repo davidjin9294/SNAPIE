@@ -1,20 +1,19 @@
 process unique_sam {
   label 'process_low'
 
-  container = params.containers.samtools
+  container params.containers.samtools
 
-  tag "Sample - $sampleId" 
+  tag { "Sample - $sampleId" }
   
   input:
-  tuple val(sampleId),val(enrichment_mark),val(control),val(read_method),path(sampleBam),val(_)
+  tuple val(sampleId),val(enrichment_mark),val(control),val(read_method),path(sampleBam),val(_unused1)
 
   output:
   tuple val(sampleId),val(enrichment_mark),val(control),val(read_method),path('*.bam'),path ("samtools_unique_mqc_versions.yml")
 
-  exec:
+  script:
   String strBam = sampleId + '.unique.sorted.bam'
   
-  script:
   """
   samtools view --threads $task.cpus -b -q 1 $sampleBam > $strBam
 

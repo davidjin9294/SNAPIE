@@ -1,14 +1,14 @@
 process filter_properly_paired {
   label 'low_cpu_high_mem'
 
-  container = params.containers.samtools
+  container params.containers.samtools
 
-  tag "Sample - $sampleId" 
+  tag { "Sample - $sampleId" }
   
   //publishDir "${workflow.projectDir}/${params.outputFolder}/align/${sampleId}", mode : 'copy'
   
   input:
-  tuple val(sampleId), val(enrichment_mark), val(control), val(read_method), path(sampleBam), val(_)
+  tuple val(sampleId), val(enrichment_mark), val(control), val(read_method), path(sampleBam), val(_unused1)
   
   output:
   tuple val(sampleId), val(enrichment_mark), val(control), val(read_method), path('*.bam'), path("samtools_filter_pp_mqc_versions.yml")

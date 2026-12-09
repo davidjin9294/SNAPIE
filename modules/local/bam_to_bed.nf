@@ -2,22 +2,21 @@ process bam_to_bed {
   label 'process_medium'
 
   //Docker Image
-  container = params.containers.bedtools
+  container params.containers.bedtools
 
-  tag "Sample - $sampleId"  
+  tag { "Sample - $sampleId" }
 
-  publishDir "${workflow.projectDir}/${params.outputFolder}/frags/${sampleId}", mode : 'copy'
+  publishDir { "${workflow.projectDir}/${params.outputFolder}/frags/${sampleId}" }, mode : 'copy'
   
   input:
-  tuple val(sampleId),val(enrichment_mark),val(control),val(read_method),path(sampleBam),val (_)
-
-  exec:
-  String strBed = sampleId + '.bed'
+  tuple val(sampleId),val(enrichment_mark),val(control),val(read_method),path(sampleBam),val(_unused1)
 
   output:
   tuple val(sampleId),val(enrichment_mark),val(control),val(read_method),path ('*.bed'),path ("bam_to_bed_mqc_versions.yml")
 
   script:
+  String strBed = sampleId + '.bed'
+
     def bedCommand = ""
 
     if (read_method == "PE") {

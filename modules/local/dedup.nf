@@ -1,21 +1,20 @@
 process dedup {
   label 'low_cpu_high_mem'
 
-  container = params.containers.picard
+  container params.containers.picard
 
-  tag "Sample - $sampleId"  
+  tag { "Sample - $sampleId" }
   
   input:
-  tuple val(sampleId),val(enrichment_mark),val(control),val(read_method),path(sampleBam),val(_)
-
-  exec:
-  strDedupBam = sampleId + '.dedup.unique.sorted.bam'
-  strTxt = sampleId + '-MarkDuplicates.metrics.txt'
+  tuple val(sampleId),val(enrichment_mark),val(control),val(read_method),path(sampleBam),val(_unused1)
 
   output:
   tuple val(sampleId),val(enrichment_mark),val(control),val(read_method),path('*.bam'),path("*.txt"),path ("picard_MarkDuplicates_mqc_versions.yml")
   
   script:
+  strDedupBam = sampleId + '.dedup.unique.sorted.bam'
+  strTxt = sampleId + '-MarkDuplicates.metrics.txt'
+
   """
   picard -Xmx${ task.memory.toGiga() - 4 }g MarkDuplicates \\
   I=$sampleBam \\

@@ -111,10 +111,11 @@ workflow FRAGMENTS_PROCESSING {
         chFragsProcessReport = Channel.of("NO_DATA")
     }
 
-    emit: frag_size_files = chFragmentsSizeFiles
-    emit: frag_report = chFragFilesReport
-    emit: frag_process_report = chFragsProcessReport
-    emit: files_report_fragments_processing = chFilesReportFragmentsProcess
-    emit: files_fragle_report = chCTFragleFilesReport
-    emit: files_sample_bed = chBedFiles
+    emit:
+        frag_size_files = chFragmentsSizeFiles
+        frag_report = chFragFilesReport
+        frag_process_report = chFragsProcessReport
+        files_report_fragments_processing = chFilesReportFragmentsProcess
+        files_fragle_report = chCTFragleFilesReport
+        files_sample_bed = chBedFiles
 }

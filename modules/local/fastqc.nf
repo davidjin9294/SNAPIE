@@ -1,10 +1,10 @@
 process fastqc {
   label 'med_cpu_med_mem'
 
-  container = params.containers.fastqc
+  container params.containers.fastqc
 
-  tag "Sample - $sampleId"  
-  publishDir "${workflow.projectDir}/${params.outputFolder}/fastqc/${sampleId}", mode : 'copy'
+  tag { "Sample - $sampleId" }
+  publishDir { "${workflow.projectDir}/${params.outputFolder}/fastqc/${sampleId}" }, mode : 'copy'
   
   input:
   tuple val(sampleId), val(enrichment_mark), val(control), val(read_method), path(reads)

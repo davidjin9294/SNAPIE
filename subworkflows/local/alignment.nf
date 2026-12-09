@@ -62,9 +62,10 @@ workflow ALIGNMENT {
         chAlignmentReport = Channel.of("NO_DATA")
     }
 
-    emit: align = chAlign
-    emit: trimming_counts = chTrimmingCounts
-    emit: files_report_alignment = chFilesReportAlignment
-    emit: aligment_report = chAlignmentReport
+    emit:
+        align = chAlign
+        trimming_counts = chTrimmingCounts
+        files_report_alignment = chFilesReportAlignment
+        aligment_report = chAlignmentReport
 
 }

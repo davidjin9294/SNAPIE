@@ -3,7 +3,7 @@ process createSMaSHFingerPrint {
     label 'med_cpu_med_mem'
     tag "All Samples"
 
-    container = params.containers.python
+    container params.containers.python
 
     publishDir "${workflow.projectDir}/${params.outputFolder}/reports/SMaSH/", mode: 'copy'
 
@@ -48,7 +48,7 @@ process createSMaSHFingerPrint {
 process createSMaSHFingerPrintPlot{
     label 'med_cpu_med_mem'
 
-    container = params.containers.snp_smash_plot
+    container params.containers.snp_smash_plot
 
     tag "All Samples"   
 

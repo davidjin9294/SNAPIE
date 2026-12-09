@@ -23,11 +23,12 @@ workflow DOWNLOAD_REFERENCES {
     chSNPS_ref = downloadSNPRef(chGenomesInfo)
     chTSSPromoterPeaks_ref = downloadTSSPromoterPeaks(chGenomesInfo)
 
-    emit: genome = chGenome
-    emit: genome_index = chGenomeIndex
-    emit: chrom_sizes = chChromSizes
-    emit: dac_file_ref = chDACFileRef
-    emit: snp_ref = chSNPS_ref
-    emit: tss_promoter_peaks_ref = chTSSPromoterPeaks_ref
+    emit:
+        genome = chGenome
+        genome_index = chGenomeIndex
+        chrom_sizes = chChromSizes
+        dac_file_ref = chDACFileRef
+        snp_ref = chSNPS_ref
+        tss_promoter_peaks_ref = chTSSPromoterPeaks_ref
 
 }

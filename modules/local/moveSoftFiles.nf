@@ -3,7 +3,7 @@ process moveSoftFiles {
     tag "All Samples"
     
     input:
-    val(_)
+    val(_unused1)
     
     script:
     """

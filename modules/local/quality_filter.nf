@@ -1,12 +1,12 @@
 process quality_filter {
   label 'low_cpu_low_mem'
-  container = params.containers.samtools
+  container params.containers.samtools
 
-  tag "Sample - $sampleId" 
-  publishDir "${workflow.projectDir}/${params.outputFolder}/align/${sampleId}", mode: 'copy'
+  tag { "Sample - $sampleId" }
+  publishDir { "${workflow.projectDir}/${params.outputFolder}/align/${sampleId}" }, mode: 'copy'
 
   input:
-  tuple val(sampleId), val(enrichment_mark), val(control), val(read_method), path(sampleBam), val(_)
+  tuple val(sampleId), val(enrichment_mark), val(control), val(read_method), path(sampleBam), val(_unused1)
 
   output:
   tuple val(sampleId), val(enrichment_mark), val(control), val(read_method), path('*.bam'), path("samtools_QualityFilter_mqc_versions.yml")

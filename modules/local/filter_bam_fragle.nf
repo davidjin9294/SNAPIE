@@ -1,15 +1,15 @@
 process filter_bam_fragle {
 
     label 'low_cpu_low_mem'
-    container = params.containers.samtools
-    tag "$sampleId"
+    container params.containers.samtools
+    tag { "$sampleId" }
 
     input:
-    tuple val(sampleId), val(enrichment_mark), val(control), val(read_method), path(sortedBam), path(sampleBamIndex), val(_)
+    tuple val(sampleId), val(enrichment_mark), val(control), val(read_method), path(sortedBam), path(sampleBamIndex), val(_unused1)
     each path(chFragleSites)
 
     output:
-    tuple val(sampleId), val(enrichment_mark), val(control), val(read_method), path("*.bam"), path("*.bai"), val(_)
+    tuple val(sampleId), val(enrichment_mark), val(control), val(read_method), path("*.bam"), path("*.bai"), val(_unused1)
 
     script:
     """

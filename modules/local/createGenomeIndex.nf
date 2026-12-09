@@ -1,8 +1,8 @@
 process createGenomeIndex {
     label 'process_low'
-    container = params.containers.bwa
+    container params.containers.bwa
 
-    tag "Creating Index - $genome" 
+    tag { "Creating Index - $genome" }
 
     input:
     tuple val(genome), val(faGZFile), val(geneAnnotation), val(dacList), val(snp), val(tssPromoterPeaks)

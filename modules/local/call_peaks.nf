@@ -1,10 +1,10 @@
 process call_peaks {
   label 'process_low'
-  container = params.containers.macs2
+  container params.containers.macs2
 
-  tag "Sample - $sampleId"   
+  tag { "Sample - $sampleId" }
 
-  publishDir "${workflow.projectDir}/${params.outputFolder}/peaks/${sampleId}", mode : 'copy'
+  publishDir { "${workflow.projectDir}/${params.outputFolder}/peaks/${sampleId}" }, mode : 'copy'
 
   input:
   tuple val(sampleId), val(enrichment_mark), val(read_method), path(sampleBam), path(sampleControl)

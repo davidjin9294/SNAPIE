@@ -1,13 +1,13 @@
 process lib_complex_preseq {
   label 'med_cpu_high_mem'
-  container = params.containers.preseq
+  container params.containers.preseq
 
-  tag "Sample - $sampleId"  
+  tag { "Sample - $sampleId" }
 
-  publishDir "${workflow.projectDir}/${params.outputFolder}/align/${sampleId}", mode : 'copy'
+  publishDir { "${workflow.projectDir}/${params.outputFolder}/align/${sampleId}" }, mode : 'copy'
 
   input:
-  tuple val(sampleId),val(enrichment_mark),val(control),val(read_method),path(sortedBam),val (_)
+  tuple val(sampleId),val(enrichment_mark),val(control),val(read_method),path(sortedBam),val(_unused1)
 
   output:
   tuple val(sampleId),val(control),path("*.lc_extrap.txt"),path ("preseq_mqc_versions.yml")

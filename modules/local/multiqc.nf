@@ -1,12 +1,12 @@
 process multiqc {
     label 'process_medium'
     tag "All Samples" 
-    container = params.containers.multiqc 
+    container params.containers.multiqc
 
     publishDir "${workflow.projectDir}/${params.outputFolder}/reports/multiqc/", mode : 'copy'
     
     input:
-    val (_)
+    val(_unused1)
     path (chFilesReport)
     path (chMultiQCConfig)
 
@@ -23,7 +23,7 @@ process multiqc {
 process multiqc_fragments_processing {
     label 'process_medium'
     tag "All Samples" 
-    container = params.containers.multiqc 
+    container params.containers.multiqc
 
     publishDir "${workflow.projectDir}/${params.outputFolder}/reports/multiqc/", mode : 'copy'
     
@@ -44,7 +44,7 @@ process multiqc_fragments_processing {
 process multiqc_bam_processing {
     label 'process_medium'
     tag "All Samples" 
-    container = params.containers.multiqc 
+    container params.containers.multiqc
 
     publishDir "${workflow.projectDir}/${params.outputFolder}/reports/multiqc/", mode : 'copy'
     
@@ -65,7 +65,7 @@ process multiqc_bam_processing {
 process multiqc_bam_signal_processing {
     label 'process_medium'
     tag "All Samples" 
-    container = params.containers.multiqc 
+    container params.containers.multiqc
 
     publishDir "${workflow.projectDir}/${params.outputFolder}/reports/multiqc/", mode : 'copy'
     
@@ -86,12 +86,12 @@ process multiqc_bam_signal_processing {
 process multiqc_initialization {
     label 'process_medium'
     tag "All Samples" 
-    container = params.containers.multiqc 
+    container params.containers.multiqc
 
     publishDir "${workflow.projectDir}/${params.outputFolder}/reports/multiqc/", mode : 'copy'
     
     input:
-    val(_)
+    val(_unused2)
     path (chFilesReport)
     path (chMultiQCConfig)
 

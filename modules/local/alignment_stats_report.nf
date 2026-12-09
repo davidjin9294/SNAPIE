@@ -1,8 +1,8 @@
 process trimming_stats {
   label 'low_cpu_low_mem'
-  container = params.containers.samtools
+  container params.containers.samtools
 
-  tag "Sample - $sampleId"
+  tag { "Sample - $sampleId" }
 
   input:
   tuple val(sampleId), path(trimmingReports)
@@ -54,7 +54,7 @@ process trimming_stats {
 
 process alignment_stats_report {
   label 'low_cpu_low_mem'
-  container = params.containers.samtools
+  container params.containers.samtools
 
   tag "All Samples"
 

@@ -1,12 +1,12 @@
 process calcFragsLengthDistribuition {
   label 'med_cpu_med_mem'
-  container = params.containers.deeptools
+  container params.containers.deeptools
 
-  tag "Sample - $sampleId"  
-  publishDir "${workflow.projectDir}/${params.outputFolder}/frags/${sampleId}", mode : 'copy'
+  tag { "Sample - $sampleId" }
+  publishDir { "${workflow.projectDir}/${params.outputFolder}/frags/${sampleId}" }, mode : 'copy'
 
   input:
-  tuple val(sampleId),val(enrichment_mark),val(control),val(read_method),path(sortedBam),path (sampleBamIndex),val (_)
+  tuple val(sampleId),val(enrichment_mark),val(control),val(read_method),path(sortedBam),path (sampleBamIndex),val(_unused1)
 
   output:
   tuple path("*fragment_sizes.txt"), path ("bamPEFragmentSize_mqc_versions.yml")

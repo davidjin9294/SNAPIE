@@ -163,12 +163,13 @@ workflow BAM_PROCESSING {
         chBAMProcessReport = Channel.of("NO_DATA")
     }
 
-    emit: bam_processed = chDACFilteredFiles
-    emit: bam_processed_index = chIndexFiles
-    emit: bam_and_bai_files = chAllBAMandBAIIndexFiles
-    emit: report_SNP_SMaSH = chSNPSMaSHPlot
-    emit: lib_complex = chLibComplexPreseq
-    emit: files_report_bam_processing = chFilesReportBamProcessing
-    emit: bam_process_report = chBAMProcessReport
-    emit: psas_results = chPSASResults
+    emit:
+        bam_processed = chDACFilteredFiles
+        bam_processed_index = chIndexFiles
+        bam_and_bai_files = chAllBAMandBAIIndexFiles
+        report_SNP_SMaSH = chSNPSMaSHPlot
+        lib_complex = chLibComplexPreseq
+        files_report_bam_processing = chFilesReportBamProcessing
+        bam_process_report = chBAMProcessReport
+        psas_results = chPSASResults
 }
