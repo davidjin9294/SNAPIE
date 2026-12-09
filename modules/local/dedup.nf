@@ -1,5 +1,5 @@
 process dedup {
-  label 'process_high'
+  label 'low_cpu_high_mem'
 
   container = params.containers.picard
 

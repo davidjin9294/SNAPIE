@@ -49,7 +49,7 @@ process igv_filter_bedgraph {
 }
 
 process igv_sample_reports {
-    label 'high_cpu_high_mem'
+    label 'process_low'
     container = params.containers.igv_reports
     tag "Sample - $sampleId"
 

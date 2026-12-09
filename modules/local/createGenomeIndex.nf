@@ -1,5 +1,5 @@
 process createGenomeIndex {
-    label 'high_cpu_high_mem'
+    label 'process_low'
     container = params.containers.bwa
 
     tag "Creating Index - $genome" 
