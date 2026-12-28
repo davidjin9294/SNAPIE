@@ -446,3 +446,31 @@ The pipeline also sets --until FRAGMENTS_PROCESSING automatically, stopping the 
  After execution, motif analysis results will be found in:
 
  `motifs/<sample_name>/<sample_id>_NMER_bp_motif.bed`
+
+## Optional standalone PSAS analysis
+
+Run `psas.nf` separately to calculate PSAS attenuation from final BAMs and
+phased, single-sample VCFs. Routine `main.nf` runs skip PSAS. Running
+`psas.nf` leaves SNAPIE's `QualityMetrics.csv` unchanged.
+
+If you need phased VCFs, one option is to run GLIMPSE2 with
+[nf-core/phaseimpute v1.1.0](https://nf-co.re/phaseimpute/1.1.0) to generate the single-sample VCFs.
+
+Create `psas_samplesheet.csv` with one row per library. Use a unique
+`sampleId` and a mark matching a directory under `ref_files/enrichment_states/`.
+
+```csv
+sampleId,enrichment_mark,bam,vcf
+BC001K4,H3K4me3,/data/BC001K4.bam,/vcfs/BC001.vcf.gz
+```
+
+From a separate launch directory containing the CSV, run
+
+```bash
+nextflow run /path/to/SNAPIE/psas.nf -profile docker_light_macos \
+    --psas_samplesheet psas_samplesheet.csv
+```
+
+Find scores in `psas_results/PSAS_results.tsv` and QC metrics in
+`psas_results/PSAS_QC.tsv`. For blank scores, check `psas_status`.
+See the [PSAS guide](PSAS.md) for input requirements and Singularity instructions.
